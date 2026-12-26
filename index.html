@@ -1,290 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shivani mayabramma — Stock Market Education</title>
-  <meta name="description" content="Free educational Telegram channel for stock market basics, chart reading, and risk management." />
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0b0f19;
-      color: #f1f5f9;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 400px;
-      background: #111827;
-      border: 1px solid #1e293b;
-      border-radius: 20px;
-      padding: 28px 22px 20px;
-      text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-    }
-
-    .logo-wrap {
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, #22c55e, #38bdf8);
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.25);
-    }
-
-    .logo-wrap img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      background: #0b0f19;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #ffffff;
-    }
-
-    .subtitle {
-      font-size: 13.5px;
-      color: #94a3b8;
-      line-height: 1.45;
-      margin-bottom: 18px;
-    }
-
-    .points {
-      list-style: none;
-      text-align: left;
-      background: #0f172a;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 20px;
-      display: grid;
-      gap: 9px;
-    }
-
-    .points li {
-      font-size: 13px;
-      color: #e2e8f0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      flex-shrink: 0;
-    }
-
-    .cta {
-      display: block;
-      width: 100%;
-      text-decoration: none;
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 14px 16px;
-      border-radius: 12px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
-    }
-
-    .cta:hover {
-      opacity: 0.95;
-      transform: translateY(-1px);
-    }
-
-    .cta:active {
-      transform: translateY(0);
-    }
-
-    .note {
-      font-size: 11px;
-      color: #64748b;
-      margin-top: 10px;
-    }
-
-    .disclaimer {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid #1e293b;
-      font-size: 10.5px;
-      line-height: 1.5;
-      color: #64748b;
-    }
-
-    .footer-links {
-      margin-top: 10px;
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .footer-links button {
-      background: none;
-      border: none;
-      color: #94a3b8;
-      font-size: 11px;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    .footer-links button:hover {
-      color: #e2e8f0;
-    }
-
-    /* Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 400px;
-      background: #111827;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 18px;
-      text-align: left;
-      color: #cbd5e1;
-      font-size: 12.5px;
-      line-height: 1.55;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .modal-header h2 {
-      font-size: 15px;
-      color: #ffffff;
-    }
-
-    .close-btn {
-      background: #1e293b;
-      border: none;
-      color: #e2e8f0;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>𝗛𝗔𝗝𝗜 𝗦𝗔𝗟𝗠𝗔𝗡 | Stock market classroom</title>
+<meta name="description" content="Learn about the stock market on Telegram. For education only.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Mukta:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fbf8ee;--ink:#0f3a2c;--soft:#456256;--card:#eef0e0;--hero:#0b4d38;--gold:#d9b45a}
+@media (prefers-color-scheme:dark){:root{--bg:#071c15;--ink:#f3eedc;--soft:#b4c6b9;--card:#0e2c22;--hero:#0a3f2f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif}
+.wrap{max-width:520px;margin:auto;padding:0 22px}
+header{background:var(--hero);color:#fff;padding:calc(30px + env(safe-area-inset-top,0px)) 0 34px;border-radius:0 0 36px 36px}
+.who{display:flex;align-items:center;gap:12px;font-weight:700}
+.who img{width:56px;height:56px;border-radius:16px;object-fit:cover}
+h1{font:700 2.3rem/1.15 Amiri,Georgia,serif;margin:28px 0 10px}
+h2{font:700 1.4rem/1.3 Amiri,Georgia,serif;margin:34px 0 12px}
+header p{margin:0;color:#e8e2c8}
+.candles{display:flex;align-items:flex-end;gap:14px;height:90px;margin-top:24px}
+.candles i{width:18px;border-radius:4px;background:var(--gold)}
+.candles i:nth-child(even){background:transparent;border:2px solid var(--gold)}
+.btn{display:block;background:var(--gold);color:#0f3a2c;text-align:center;text-decoration:none;font-weight:700;padding:15px;border-radius:40px;margin-top:24px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.card{background:var(--card);border-radius:18px;padding:14px 18px;margin-bottom:12px}
+.card h3{margin:0;font-size:1.05rem}
+.card p,.small{margin:4px 0;color:var(--soft)}
+.small{font-size:.9rem}
+footer{text-align:center;margin-top:28px;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+footer a{display:inline-block;padding:10px;color:inherit}
+header{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23d9b45a' stroke-opacity='.18'%3E%3Cpath d='M16 16h24v24H16zM28 11l17 17-17 17-17-17z'/%3E%3C/svg%3E");text-align:center;border-bottom:4px double var(--gold)}
+.who{flex-direction:column}
+.who img{width:110px;height:130px;border-radius:60px 60px 14px 14px;border:3px solid var(--gold)}
+.salam{color:var(--gold);font:700 1.3rem Amiri,serif;margin:0 0 16px}
+.candles{justify-content:center}
+.card{border:1px solid var(--gold)}
+h2{text-align:center}
+h2::after{content:"۞";display:block;color:var(--gold);font-size:1rem}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1776984263763549');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
-  <main class="card">
-    <div class="logo-wrap">
-      <img src="https://iili.io/iVJeQyqP.jpg" alt="Shivani mayabramma Logo" />
-    </div>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1776984263763549&ev=PageView&noscript=1"
+/></noscript>
 
-    <div class="badge">Free Educational Community</div>
-    <h1>Shivani mayabramma</h1>
-    <p class="subtitle">Learn stock market basics, chart analysis, and disciplined risk management.</p>
-
-    <ul class="points">
-      <li><span class="dot"></span>Simple market structure &amp; chart reading</li>
-      <li><span class="dot"></span>Risk management &amp; psychology lessons</li>
-      <li><span class="dot"></span>Daily educational market observations</li>
-    </ul>
-
-    <a class="cta" href="https://pagebanao.com/t/GbGsmFZ4" target="_blank" rel="noopener noreferrer">
-      Join Free Telegram Channel
-    </a>
-    <p class="note">For educational purposes only • 18+ audience</p>
-
-    <div class="disclaimer">
-      <strong>Disclaimer:</strong> We are not SEBI registered investment advisors. All content shared on this channel is strictly for educational and informational purposes only and should not be considered as financial advice or profit guarantees. Stock market investments are subject to market risks.
-    </div>
-
-    <div class="footer-links">
-      <button type="button" onclick="openModal('privacy')">Privacy Policy</button>
-      <button type="button" onclick="openModal('terms')">Terms of Use</button>
-    </div>
-  </main>
-
-  <!-- Privacy Policy Modal -->
-  <div id="privacy" class="modal-overlay" onclick="closeModal(event, 'privacy')">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>Privacy Policy</h2>
-        <button class="close-btn" type="button" onclick="closeModalById('privacy')">&times;</button>
-      </div>
-      <p>We respect your privacy. This page does not collect personal contact details directly. Clicking the Telegram button redirects you to Telegram, which operates under its own privacy policy.</p>
-    </div>
-  </div>
-
-  <!-- Terms Modal -->
-  <div id="terms" class="modal-overlay" onclick="closeModal(event, 'terms')">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>Terms of Use</h2>
-        <button class="close-btn" type="button" onclick="closeModalById('terms')">&times;</button>
-      </div>
-      <p>By accessing this page and joining the Telegram channel, you agree that all shared information is for learning purposes only. No returns or profits are guaranteed. Please consult a SEBI-registered financial advisor before making any investment decisions.</p>
-    </div>
-  </div>
-
-  <script>
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-    function closeModalById(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-    function closeModal(event, id) {
-      if (event.target.id === id) {
-        closeModalById(id);
-      }
-    }
-  </script>
+<header><div class="wrap">
+<p class="salam">Assalamu Alaikum</p>
+<div class="who"><img src="https://iili.io/G75uvN6c.jpg" alt="Channel logo" onerror="this.hidden=true"><span>𝗛𝗔𝗝𝗜 𝗦𝗔𝗟𝗠𝗔𝗡</span></div>
+<h1>Understand first, then decide</h1>
+<p>Stock market lessons in simple language, right on your phone.</p>
+<div class="candles" aria-hidden="true"><i style="height:34px"></i><i style="height:52px"></i><i style="height:45px"></i><i style="height:70px"></i><i style="height:58px"></i><i style="height:90px"></i></div>
+<a class="btn" href="https://t.me/+PWInO_h1BLA1OTg1" rel="noopener">Start learning on Telegram</a>
+</div></header>
+<main class="wrap">
+<h2>What you will study</h2>
+<div class="card"><h3>Start from the basics</h3><p>What shares, indices and demat accounts are.</p></div>
+<div class="card"><h3>The language of charts</h3><p>Candlesticks, trends, support and resistance.</p></div>
+<div class="card"><h3>Protecting your money</h3><p>Understanding risk and avoiding rushed decisions.</p></div>
+<h2>Important disclaimer</h2>
+<p class="small">This content is for education only. It is not advice to buy or sell any security. No profit is promised. Markets carry risk and you can lose your entire investment. Consult a SEBI-registered adviser before investing.</p>
+<!-- If SEBI registered, add your name and real registration number here -->
+<h2>Privacy and terms</h2>
+<p class="small">This page has no forms. To measure ad performance it uses Meta Pixel, which uses cookies to send information about your visit and browser to Meta. You can limit this in your browser or Meta ad settings. The hosting company may keep standard technical logs. Telegram has its own policy. Joining is your choice and your investment decisions are your own responsibility. This page is not officially affiliated with Meta or Telegram.</p>
+</main>
+<footer class="wrap"><a href="https://t.me/+3XoqJNLxYHswNTc1" rel="noopener sponsored">Promoted By AD BUILD AGENCY</a></footer>
 </body>
 </html>
